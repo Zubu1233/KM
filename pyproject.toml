@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "km"
+version = "0.1.0"
+description = "Sistema KM for contract measurement, PDF reports and update requests"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit",
+    "SQLAlchemy",
+    "psycopg[binary]",
+    "alembic",
+    "reportlab",
+    "pydantic-settings",
+]
+
+[project.optional-dependencies]
+windows = ["pywin32"]
+excel = ["openpyxl"]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+km-admin = "km.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
